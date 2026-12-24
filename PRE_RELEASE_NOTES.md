@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.54.2](https://github.com/respond-io/n8n-integration/compare/v0.54.1...v0.54.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* bump limit to 100 instead of 20 (following other apps) ([c5ae933](https://github.com/respond-io/n8n-integration/commit/c5ae93378ba2967e4ad9fbec7b9ed90297e66c02))
+* bump limit to 100 instead of 20 (following other apps) ([b290b60](https://github.com/respond-io/n8n-integration/commit/b290b60171d2b54451e30272ef032f91758adbc2))
+
 ## [0.54.1](https://github.com/respond-io/n8n-integration/compare/v0.54.0...v0.54.1) (2026-12-24)
 
 
