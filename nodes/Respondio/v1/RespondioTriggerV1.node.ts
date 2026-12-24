@@ -28,6 +28,7 @@ const outgoingMessageTypeOptions = [
   { name: 'Rating', value: 'rating' },
   { name: 'Product Message', value: 'whatsapp_interactive' },
   { name: 'Facebook Template', value: 'facebook_template' },
+  { name: 'RCS Template', value: 'rcs_template' },
 ];
 
 const incomingMessageTypeOptions = [
