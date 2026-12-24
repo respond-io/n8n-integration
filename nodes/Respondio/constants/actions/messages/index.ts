@@ -8,6 +8,7 @@ import quick_reply from './quick_reply';
 import whatsapp_template from './whatsapp_template';
 import text_message from './text_message';
 import facebook_template from './facebook_template';
+import rcs_template from './rcs_template';
 import ACTION_NAMES from "../action_names";
 import {
   CustomFieldMapperReturnValue,
@@ -604,6 +605,12 @@ interface MessengerTemplateInputData {
   templateDetails: FetchWhatsappTemplateResponse['data'];
 }
 
+interface RcsTemplateInputData {
+  messageType: SendMessageTypes.RCS_TEMPLATE;
+  contentSid: string;
+  variables: { number: number; value: string }[];
+}
+
 export type SendMessagePayloadFormatterInput =
   | (TextInputData & SharedInputFields)
   | (AttachmentInputData & SharedInputFields)
@@ -611,7 +618,8 @@ export type SendMessagePayloadFormatterInput =
   | (QuickReplyInputData & SharedInputFields)
   | (EmailInputData & SharedInputFields)
   | (WhatsappTemplateInputData & SharedInputFields)
-  | (MessengerTemplateInputData & SharedInputFields);
+  | (MessengerTemplateInputData & SharedInputFields)
+  | (RcsTemplateInputData & SharedInputFields);
 
 export const sendMessagePayloadFormatter = (input: SendMessagePayloadFormatterInput) => {
   const requestBody: BaseRequestBody = {};
@@ -674,6 +682,17 @@ export const sendMessagePayloadFormatter = (input: SendMessagePayloadFormatterIn
       ...(cc && { cc }),
       ...(bcc && { bcc }),
       ...(replyToMessageId && { replyToMessageId })
+    };
+  }
+
+  if (messageType === SendMessageTypes.RCS_TEMPLATE) {
+    const { contentSid, variables } = rest as RcsTemplateInputData;
+    requestBody.message = {
+      type: messageType,
+      template: {
+        contentSid: contentSid.trim(),
+        variables: Object.fromEntries(variables.map(({ number, value }) => [String(number), value])),
+      }
     };
   }
 
@@ -767,6 +786,7 @@ export default {
           { name: 'Custom Payload', value: 'custom_payload' },
           { name: 'WhatsApp Template', value: 'whatsapp_template' },
           { name: 'Facebook Template', value: 'facebook_template' },
+          { name: 'RCS Template', value: 'rcs_template' },
           { name: 'Email', value: 'email' },
         ],
         required: true,
@@ -805,6 +825,7 @@ export default {
       ...whatsapp_template.generateFields(),
       ...text_message.generateFields(),
       ...facebook_template.generateFields(),
+      ...rcs_template.generateFields(),
     ] as unknown as INodeProperties[]
   },
 };

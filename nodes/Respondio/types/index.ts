@@ -243,6 +243,7 @@ export enum SendMessageTypes {
   EMAIL = 'email',
   WHATSAPP_TEMPLATE = 'whatsapp_template',
   FACEBOOK_TEMPLATE = 'facebook_template',
+  RCS_TEMPLATE = 'rcs_template',
 }
 
 export type FetchWhatsappTemplateResponse = {

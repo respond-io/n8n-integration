@@ -138,6 +138,19 @@ const actionHandlers = {
       })
     }
 
+    if (messageType === SendMessageTypes.RCS_TEMPLATE) {
+      const contentSid = executionContext.getNodeParameter('contentSid', itemIndex, '') as string;
+      const rcsTemplateVariables = executionContext.getNodeParameter('rcsTemplateVariables', itemIndex, {}) as { variables?: { number: number; value: string }[] };
+
+      payload = sendMessagePayloadFormatter({
+        messageType,
+        channelId,
+        channelType,
+        contentSid,
+        variables: rcsTemplateVariables.variables || [],
+      })
+    }
+
     if (!payload || Object.keys(payload).length === 0) {
       throw new Error(`No payload is constructed for sending message with type of ${messageType}`);
     }
