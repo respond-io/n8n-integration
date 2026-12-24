@@ -608,7 +608,7 @@ interface MessengerTemplateInputData {
 interface RcsTemplateInputData {
   messageType: SendMessageTypes.RCS_TEMPLATE;
   contentSid: string;
-  variables: { number: number; value: string }[];
+  variables: CustomFieldMapperReturnValue['value'];
 }
 
 export type SendMessagePayloadFormatterInput =
@@ -691,7 +691,7 @@ export const sendMessagePayloadFormatter = (input: SendMessagePayloadFormatterIn
       type: messageType,
       template: {
         contentSid: contentSid.trim(),
-        variables: Object.fromEntries(variables.map(({ number, value }) => [String(number), value])),
+        variables: Object.fromEntries(Object.entries(variables || {}).map(([number, value]) => [number, String(value)])),
       }
     };
   }

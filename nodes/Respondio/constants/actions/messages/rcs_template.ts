@@ -3,12 +3,16 @@ import { INodeProperties } from "n8n-workflow";
 export default {
   generateFields: (): INodeProperties[] => [
     {
-      displayName: 'RCS Template Content SID',
+      displayName: 'RCS Template Name or ID',
       required: true,
       name: 'contentSid',
-      type: 'string',
-      description: 'The Content SID of the RCS template, for example HX0a1b2c3d4e5f60718293a4b5c6d7e8f9. Copy it from the template\'s API payload in respond.io.',
+      type: 'options',
+      description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
       default: '',
+      typeOptions: {
+        loadOptionsMethod: 'getRcsTemplates',
+        loadOptionsDependsOn: ['channelId']
+      },
       displayOptions: {
         show: {
           messageType: ['rcs_template'],
@@ -18,38 +22,29 @@ export default {
     {
       displayName: 'RCS Template Variables',
       name: 'rcsTemplateVariables',
-      type: 'fixedCollection',
-      placeholder: 'Add Variable',
-      description: 'One entry per template variable',
-      typeOptions: { multipleValues: true },
-      default: {},
+      type: 'resourceMapper',
+      default: {
+        mappingMode: 'defineBelow',
+        value: null,
+      },
+      noDataExpression: true,
+      required: true,
+      typeOptions: {
+        resourceMapper: {
+          resourceMapperMethod: 'getRcsTemplateVariableFields',
+          mode: 'add',
+          addAllFields: true,
+          multiKeyMatch: true,
+          supportAutoMap: false,
+        },
+        loadOptionsDependsOn: ['contentSid']
+      },
       displayOptions: {
         show: {
           messageType: ['rcs_template'],
+          contentSid: [{ _cnd: { exists: true } }],
         }
-      },
-      options: [
-        {
-          displayName: 'Variable',
-          name: 'variables',
-          values: [
-            {
-              displayName: 'Variable Number',
-              name: 'number',
-              type: 'number',
-              description: 'The variable number, for example 1 for {{1}}',
-              default: 1,
-            },
-            {
-              displayName: 'Value',
-              name: 'value',
-              type: 'string',
-              description: 'The value for this variable',
-              default: '',
-            },
-          ],
-        },
-      ],
+      }
     },
   ]
 }
