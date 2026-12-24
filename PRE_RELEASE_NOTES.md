@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.54.1](https://github.com/respond-io/n8n-integration/compare/v0.54.0...v0.54.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* add Content SID and variables fields for RCS templates (CHN-286) ([ffe2993](https://github.com/respond-io/n8n-integration/commit/ffe29935553c140c0ba29b5083b684cb70b034ad))
+* add RCS Template to the outgoing message type filter (CHN-286) ([e4372aa](https://github.com/respond-io/n8n-integration/commit/e4372aabd1a94626da65ff37ccd562cca6966e8d))
+* add the rcs_template send message type (CHN-286) ([86e33b4](https://github.com/respond-io/n8n-integration/commit/86e33b45897881ca83430e524045dc67dc25afe7))
+* build the RCS template send payload (CHN-286) ([5b32b97](https://github.com/respond-io/n8n-integration/commit/5b32b97895b8a7640be776bda66d029e98c50f66))
+* send RCS templates from the Send a Message action (CHN-286) ([c4cd109](https://github.com/respond-io/n8n-integration/commit/c4cd1097695164e62eafa5b219c870c95c4c914b))
+* support RCS templates in Send Message and the outgoing message trigger (CHN-286) ([44d21c4](https://github.com/respond-io/n8n-integration/commit/44d21c4421890c5915015186def520317a74da58))
+
 ## [0.54.0](https://github.com/respond-io/n8n-integration/compare/v0.53.0...v0.54.0) (2026-11-19)
 
 
