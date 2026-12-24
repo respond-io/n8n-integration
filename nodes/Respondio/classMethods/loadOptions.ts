@@ -6,6 +6,7 @@ import {
   CustomField,
   FetchWhatsappTemplateResponse,
   GetContactResponse,
+  RcsTemplate,
   SpaceUser,
 } from "../types";
 import { TRIGGER_SETTINGS, TRIGGER_SETTINGS_EVENT_SOURCES } from "../constants";
@@ -80,6 +81,30 @@ export async function getSpaceChannels(this: ILoadOptionsFunctions): Promise<INo
 
 export async function getWhatsappTemplates(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
   return getWhatsappTemplatesFunction(this);
+}
+
+export async function getRcsTemplates(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+  const channelId = this.getNodeParameter('channelId', 0) as string;
+  const { transformed: allRcsTemplates } = await fetchPaginatedOptions<RcsTemplate, INodePropertyOptions>(
+    this,
+    'respondIoApi',
+    `/space/channel/${channelId}/mtm`,
+    (item) => ({
+      name: `${item.name} (${item.languageCode})`,
+      value: item.contentSid,
+    }),
+    { limit: 20 }
+  )
+
+  if (!allRcsTemplates || allRcsTemplates.length === 0) {
+    return [{
+      name: '⚠️ No RCS Templates Found for This Channel',
+      value: '__EMPTY__',
+      description: 'Check that the channel is correct and that it has RCS templates',
+    }]
+  }
+
+  return allRcsTemplates;
 }
 
 export async function getMessengerTemplates(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
