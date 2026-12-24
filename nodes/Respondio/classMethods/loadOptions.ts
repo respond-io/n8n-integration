@@ -73,7 +73,7 @@ export async function getSpaceChannels(this: ILoadOptionsFunctions): Promise<INo
       value: item.id,
       description: `${item.name} - ${item.source}`,
     }),
-    { limit: 20 }
+    { limit: 100 }
   )
   return allSpaceChannels;
 }
