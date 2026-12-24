@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.16.0](https://github.com/respond-io/n8n-integration/compare/v1.15.0...v1.16.0) (2026-12-24)
+
+
+### Features
+
+* add sentiment filter to the Call Ended trigger ([a530e04](https://github.com/respond-io/n8n-integration/commit/a530e04fbc70c895c514426b7312fa58e5e783bc))
+
+
+### Bug Fixes
+
+* bump limit to 100 instead of 20 (following other apps) ([b290b60](https://github.com/respond-io/n8n-integration/commit/b290b60171d2b54451e30272ef032f91758adbc2))
+
 ## [1.15.0](https://github.com/respond-io/n8n-integration/compare/v1.14.1...v1.15.0) (2026-11-11)
 
 
