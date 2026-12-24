@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.54.3](https://github.com/respond-io/n8n-integration/compare/v0.54.2...v0.54.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* add types for RCS templates from the Developer API (CHN-286) ([4dd56fc](https://github.com/respond-io/n8n-integration/commit/4dd56fcfc8fdf389c424d8c107456ca12a35e9b7))
+* build RCS template variables from the mapped fields (CHN-286) ([3f5f049](https://github.com/respond-io/n8n-integration/commit/3f5f049ea663dec10153af4f130f1c058fafe41d))
+* list a channel's RCS templates for Send Message (CHN-286) ([0aebfbc](https://github.com/respond-io/n8n-integration/commit/0aebfbcfd88e0fd835609efcc0e8c2ac9753bcba))
+* pick RCS templates from a dropdown with one field per variable (CHN-286) ([8b923f7](https://github.com/respond-io/n8n-integration/commit/8b923f7399d10e0bc77639a4554b9d8e4b5fb103))
+* pick the RCS template from a dropdown and fill its variables (CHN-286) ([bef86dd](https://github.com/respond-io/n8n-integration/commit/bef86dd24f030df80d5322923faf4761921979fc))
+* send the mapped RCS template variables (CHN-286) ([eda3bf4](https://github.com/respond-io/n8n-integration/commit/eda3bf44aac6dc0e7344de271326f906b28d6db3))
+* show one field per RCS template variable (CHN-286) ([4201552](https://github.com/respond-io/n8n-integration/commit/420155280bfe6f80c0a77d91d93a7184a24d00b8))
+
 ## [0.54.2](https://github.com/respond-io/n8n-integration/compare/v0.54.1...v0.54.2) (2026-12-24)
 
 
