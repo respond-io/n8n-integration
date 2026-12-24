@@ -140,14 +140,14 @@ const actionHandlers = {
 
     if (messageType === SendMessageTypes.RCS_TEMPLATE) {
       const contentSid = executionContext.getNodeParameter('contentSid', itemIndex, '') as string;
-      const rcsTemplateVariables = executionContext.getNodeParameter('rcsTemplateVariables', itemIndex, {}) as { variables?: { number: number; value: string }[] };
+      const rcsTemplateVariables = executionContext.getNodeParameter('rcsTemplateVariables', itemIndex, {}) as CustomFieldMapperReturnValue;
 
       payload = sendMessagePayloadFormatter({
         messageType,
         channelId,
         channelType,
         contentSid,
-        variables: rcsTemplateVariables.variables || [],
+        variables: rcsTemplateVariables.value || {},
       })
     }
 

@@ -257,6 +257,19 @@ export type FetchWhatsappTemplateResponse = {
   }
 }
 
+export type RcsTemplate = {
+  id: string;
+  contentSid: string;
+  name: string;
+  languageCode: string;
+  contentType: string;
+  variables: string[];
+}
+
+export type FetchRcsTemplateResponse = {
+  data: RcsTemplate;
+}
+
 export type SendMessageResponse = {
   messageId: number;
 }
