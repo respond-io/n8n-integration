@@ -1,6 +1,6 @@
 import { ILoadOptionsFunctions, INodePropertyOptions, ResourceMapperField, ResourceMapperFields } from "n8n-workflow";
 import { callDeveloperApi, capitalizeFirstLetter, fetchPaginatedOptions } from "../utils";
-import { CustomField, CustomFieldDataTypes, FetchWhatsappTemplateResponse } from "../types";
+import { CustomField, CustomFieldDataTypes, FetchRcsTemplateResponse, FetchWhatsappTemplateResponse } from "../types";
 
 import { HIDDEN_INPUT_IDENTIFIER, INPUT_IDENTIFIER } from "../constants";
 
@@ -306,4 +306,29 @@ export async function getMessengerTemplateComponentFields(this: ILoadOptionsFunc
   }
 
   return { fields }
+}
+
+export async function getRcsTemplateVariableFields(this: ILoadOptionsFunctions): Promise<ResourceMapperFields> {
+  const channelId = this.getNodeParameter('channelId', 0) as string;
+  const contentSid = this.getNodeParameter('contentSid', 0) as string;
+
+  try {
+    const response = await callDeveloperApi<FetchRcsTemplateResponse>(this, {
+      method: 'GET',
+      path: `/space/channel/${channelId}/mtm/${contentSid}`,
+    })
+
+    const fields: ResourceMapperField[] = (response?.data?.variables || []).map((variable) => ({
+      id: variable,
+      displayName: `Variable {{${variable}}}`,
+      required: true,
+      display: true,
+      type: 'string',
+      defaultMatch: false,
+    }));
+
+    return { fields }
+  } catch (error) {
+    return { fields: [] };
+  }
 }
