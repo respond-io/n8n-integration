@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/respond-io/n8n-integration/compare/v1.16.0...v1.17.0) (2026-12-30)
+
+
+### Features
+
+* send RCS templates, picked from a dropdown with one field per variable (CHN-286) ([edaa02e](https://github.com/respond-io/n8n-integration/commit/edaa02e34e731ad76077522933d0d926225b42fe))
+
 ## [1.16.0](https://github.com/respond-io/n8n-integration/compare/v1.15.0...v1.16.0) (2026-12-24)
 
 
