@@ -243,6 +243,7 @@ export enum SendMessageTypes {
   EMAIL = 'email',
   WHATSAPP_TEMPLATE = 'whatsapp_template',
   FACEBOOK_TEMPLATE = 'facebook_template',
+  RCS_TEMPLATE = 'rcs_template',
 }
 
 export type FetchWhatsappTemplateResponse = {
@@ -254,6 +255,19 @@ export type FetchWhatsappTemplateResponse = {
     channel: Record<string, any>;
     catalogProducts: Record<string, any>[];
   }
+}
+
+export type RcsTemplate = {
+  id: string;
+  contentSid: string;
+  name: string;
+  languageCode: string;
+  contentType: string;
+  variables: string[];
+}
+
+export type FetchRcsTemplateResponse = {
+  data: RcsTemplate;
 }
 
 export type SendMessageResponse = {
